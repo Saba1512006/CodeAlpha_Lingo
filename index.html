@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Lingo 2.0 — Text translator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f8f6;
+      color: #152f31;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    header {
+      background: white;
+      border-bottom: 1px solid #dee6e3;
+    }
+    nav,
+    main {
+      width: min(1080px, 92%);
+      margin: auto;
+    }
+    nav,
+    .row,
+    button,
+    .brand,
+    .hero,
+    .tools,
+    .examples {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav {
+      height: 78px;
+    }
+    .brand {
+      font-size: 27px;
+      letter-spacing: -1.4px;
+      font-weight: 750;
+      margin-right: auto;
+    }
+    .logo {
+      width: 39px;
+      height: 39px;
+    }
+    button,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px;
+      color: #40595b;
+    }
+    button:hover {
+      background: #e5f2ee;
+      color: #006d60;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #65bbaf;
+    }
+    .hero {
+      justify-content: space-between;
+      margin: 42px 0 26px;
+    }
+    h1 {
+      font-size: clamp(34px, 4vw, 50px);
+      letter-spacing: -2.4px;
+      margin: 0 0 12px;
+    }
+    p {
+      margin: 0;
+      color: #637779;
+      line-height: 1.5;
+    }
+    .art {
+      width: 320px;
+      height: auto;
+    }
+    .card,
+    dialog {
+      background: white;
+      border: 1px solid #dce5e2;
+      border-radius: 23px;
+      box-shadow:
+        0 12px 32px #1d49480b,
+        0 2px 5px #173f3806;
+      overflow: hidden;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+    .langs {
+      border-bottom: 1px solid #e1e8e6;
+      padding: 15px 0;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      margin-left: 22px;
+      gap: 10px;
+      width: fit-content;
+      position: relative;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    label:hover {
+      background: #f3f7f6;
+    }
+    select {
+      appearance: none;
+      padding: 0 30px 0 42px;
+      font-weight: 600;
+      min-height: 25px;
+    }
+    label svg,
+    label span {
+      position: absolute;
+      pointer-events: none;
+    }
+    label svg {
+      right: 10px;
+      width: 16px;
+    }
+    label span {
+      font-size: 24px;
+    }
+    #swap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: #e4f5f0;
+      color: #007767;
+      border-radius: 50%;
+      padding: 12px;
+    }
+    #swap:hover {
+      background: #c7eee4;
+    }
+    section {
+      min-width: 0;
+      padding: 26px 22px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    section + section {
+      background: #f5fbf9;
+      border-left: 1px solid #e0eae7;
+    }
+    textarea,
+    output {
+      width: 100%;
+      height: 218px;
+      padding: 0 8px;
+      resize: none;
+      font-size: 22px;
+      line-height: 1.6;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      outline: none;
+    }
+    section:focus-within {
+      box-shadow: inset 0 0 0 2px #7bc6b9;
+    }
+    textarea::placeholder,
+    output:empty:before {
+      color: #849594;
+    }
+    output:empty:before {
+      content: "Translation";
+      display: block;
+      direction: ltr;
+      text-align: left;
+    }
+    .tools {
+      margin-top: 16px;
+      color: #647979;
+      font-size: 13px;
+      gap: 2px;
+    }
+    .tools button {
+      color: #587371;
+    }
+    .end {
+      margin-left: auto;
+      margin-right: 8px;
+    }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+      border-top: 1px solid #e1e8e6;
+      padding: 19px 26px;
+      color: #718486;
+      font-size: 13px;
+    }
+    #go {
+      background: #007969;
+      color: white;
+      padding: 16px 27px;
+      font-size: 16px;
+      gap: 16px;
+      border-radius: 13px;
+    }
+    #go:hover {
+      background: #005f53;
+    }
+    .examples {
+      margin: 25px 0;
+      flex-wrap: wrap;
+      color: #627677;
+      font-size: 14px;
+    }
+    .examples button {
+      background: white;
+      border: 1px solid #dae4e1;
+      border-radius: 24px;
+      font-weight: 400;
+      padding: 9px 15px;
+    }
+    .examples button:hover {
+      border-color: teal;
+    }
+    dialog {
+      width: min(92%, 490px);
+      max-height: 75vh;
+      overflow: auto;
+      padding: 24px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #122e3155;
+    }
+    h2 {
+      margin: 0 auto 0 0;
+    }
+    .item {
+      border-top: 1px solid #eee;
+      margin-top: 15px;
+      padding-top: 10px;
+    }
+    .entry {
+      display: block;
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.7;
+    }
+    .entry span {
+      display: block;
+      color: #007969;
+    }
+    #notice {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #173639;
+      color: white;
+      padding: 15px;
+      border-radius: 12px;
+      width: max-content;
+      max-width: 90%;
+      z-index: 5;
+    }
+    #notice:empty {
+      display: none;
+    }
+    .active svg {
+      fill: #008675;
+      color: #008675;
+    }
+    small {
+      font-size: 12px;
+      color: #697e7c;
+    }
+    @media (max-width: 700px) {
+      nav {
+        height: 65px;
+        gap: 0;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 9px;
+        gap: 5px;
+      }
+      .brand {
+        font-size: 22px;
+        gap: 5px;
+      }
+      .logo {
+        width: 32px;
+      }
+      .hero {
+        margin: 28px 0 20px;
+      }
+      .art,
+      footer span {
+        display: none;
+      }
+      p {
+        font-size: 14px;
+      }
+      .panels {
+        display: block;
+      }
+      section + section {
+        border: 0;
+        border-top: 1px solid #dee8e6;
+      }
+      textarea,
+      output {
+        height: 112px;
+        font-size: 18px;
+      }
+      section {
+        padding: 16px 10px 8px;
+      }
+      .tools {
+        margin: 4px 0 0;
+      }
+      .langs {
+        padding: 8px 0;
+      }
+      label {
+        margin: auto;
+        padding: 8px 0;
+      }
+      label span {
+        display: none;
+      }
+      select {
+        padding: 0 16px 0 0;
+        font-size: 14px;
+        width: 102px;
+      }
+      label svg {
+        right: 0;
+      }
+      #swap {
+        padding: 7px;
+      }
+      footer {
+        padding: 12px;
+      }
+      #go {
+        width: 100%;
+      }
+      .examples {
+        gap: 6px;
+      }
+      .examples button {
+        font-size: 13px;
+        padding: 8px;
+      }
+      .card {
+        border-radius: 16px;
+      }
+    }
+    @media (min-width: 701px) and (max-height: 850px) {
+      .hero {
+        margin: 18px 0;
+      }
+      .art {
+        width: 240px;
+      }
+      textarea,
+      output {
+        height: clamp(120px, 20vh, 170px);
+      }
+      nav {
+        height: 66px;
+      }
+      .examples {
+        margin: 16px 0;
+      }
+    }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+    }
+    b {
+      font-size: 12px;
+      padding: 5px 8px;
+      letter-spacing: 0.3px;
+      color: #007568;
+      background: #dcf6ed;
+      border-radius: 7px;
+    }
+    .lang {
+      justify-self: start;
+      margin: 0 24px;
+      max-width: calc(100% - 50px);
+      font-size: 16px;
+      color: inherit;
+    }
+    .lang span {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    .lang svg {
+      width: 15px;
+    }
+    #theme {
+      border: 1px solid #859e9b44;
+      border-radius: 50%;
+    }
+    #search {
+      border: 1px solid #889e9966;
+      border-radius: 12px;
+      width: 100%;
+      padding: 14px;
+      font: inherit;
+      background: transparent;
+      color: inherit;
+      margin: 18px 0;
+      outline-color: #20ac94;
+    }
+    #choices {
+      height: min(45vh, 380px);
+      overflow: auto;
+    }
+    #choices button {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      padding: 14px;
+    }
+    .chosen {
+      background: #e0f8ef;
+    }
+    .dark {
+      color-scheme: dark;
+      background: #101c20;
+      color: #f2faf7;
+    }
+    .dark :is(header, .card, dialog, .examples button) {
+      background: #192c30;
+      color: #f2faf7;
+      border-color: #30474a;
+    }
+    .dark section + section,
+    .dark #swap,
+    .dark b {
+      background: #113835;
+      color: #97ead7;
+    }
+    .dark :is(button, .tools button) {
+      color: #d2e9e5;
+    }
+    .dark :is(small, p, .examples, .tools, footer, .entry span) {
+      color: #a7c5c3;
+    }
+    .dark :is(footer, .langs, section, .item) {
+      border-color: #30474a;
+    }
+    .dark button:hover,
+    .dark .chosen {
+      background: #305953;
+    }
+    .dark #go {
+      background: #65dec3;
+      color: #10302e;
+    }
+    .dark .active svg {
+      fill: #69f4cb;
+      color: #69f4cb;
+    }
+    #mic.active {
+      background: #ffe4df;
+      color: #b33;
+    }
+    @media (max-width: 700px) {
+      .lang {
+        font-size: 13px;
+        margin: auto;
+        max-width: calc(100% - 36px);
+        padding: 10px 0;
+        gap: 4px;
+      }
+      .lang b,
+      .brand b {
+        display: none;
+      }
+      #theme {
+        padding: 6px;
+      }
+      nav button {
+        padding: 7px 5px;
+      }
+      .tools button {
+        padding: 9px;
+      }
+      .tools {
+        font-size: 11px;
+      }
+      .end {
+        margin-right: 0;
+      }
+      .examples {
+        margin: 14px 0;
+      }
+    }
+    @media (max-width: 375px) {
+      nav button {
+        font-size: 0;
+        gap: 0;
+        padding: 10px;
+      }
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #voiceStatus {
+      padding: 0 6px;
+      max-width: 160px;
+      line-height: 1.45;
+    }
+    #notice {
+      pointer-events: none;
+    }
+  </style>
+  <header>
+    <nav>
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="12" fill="#007969" />
+          <path fill="white" d="M8 10h17v14H15l-6 5V10" />
+          <path fill="#93ebc9" d="M19 16h13v16l-5-4h-8z" />
+          <path stroke="#007969" stroke-width="2" d="M12 15h9m-9 4h5" /></svg
+        >Lingo <b>2.0</b>
+      </div>
+      <button aria-label="History" id="historyBtn" data-icon="history">
+        History</button
+      ><button aria-label="Saved" id="savedBtn" data-icon="save">Saved</button
+      ><button id="theme" title="Toggle dark mode" data-icon="moon"></button>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Text translator</h1>
+        <p>Translate text between 131 languages in seconds.</p>
+      </div>
+      <svg class="art" viewBox="0 0 330 136" fill="none" aria-hidden="true">
+        <g
+          transform="translate(170 69) rotate(22)"
+          stroke="#48aa98"
+          stroke-width="1.5"
+        >
+          <circle r="61" fill="#ccf3e5" />
+          <ellipse rx="32" ry="61" />
+          <path d="M0-61V61M-61 0H61M-51-33Q0-15 51-33M-51 33Q0 15 51 33" />
+        </g>
+        <path
+          d="M5 96C104 130 96 34 62 67S151 155 279 42"
+          stroke="#145d59"
+          stroke-width="2"
+          stroke-dasharray="5 6"
+        />
+        <path
+          d="M246 34L320 9 287 69 276 45Z"
+          fill="#ff976e"
+          stroke="#953f31"
+          stroke-linejoin="round"
+        />
+        <path d="M320 9L268 42 265 61 277 46Z" fill="#d66140" />
+        <path d="M265 61L281 54 277 46" fill="#9e4434" />
+        <path
+          fill="#007968"
+          d="M84 12q1 14 14 15-13 1-14 15-2-14-15-15 13-1 15-15M268 92q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11"
+        />
+        <circle cx="42" cy="45" r="4" fill="#ff976e" />
+      </svg>
+    </div>
+    <div class="card">
+      <div class="grid langs">
+        <button class="lang" id="src" aria-haspopup="dialog"></button
+        ><button class="lang" id="dst" aria-haspopup="dialog"></button
+        ><button id="swap" data-icon="swap" title="Swap languages"></button>
+      </div>
+      <div class="grid panels">
+        <section>
+          <textarea
+            id="input"
+            aria-label="Text to translate"
+            dir="auto"
+            placeholder="Enter text here…"
+          ></textarea>
+          <div class="tools">
+            <button id="mic" data-icon="mic" title="Voice input"></button
+            ><button id="paste" data-icon="paste" title="Paste"></button
+            ><button
+              id="listen"
+              data-icon="sound"
+              title="Listen to source"
+            ></button
+            ><button id="clearBtn" data-icon="clear" title="Clear text"></button
+            ><span class="end" id="count"></span>
+          </div>
+        </section>
+        <section>
+          <output id="result" aria-label="Translation"></output>
+          <div class="tools">
+            <button
+              id="speak"
+              data-icon="sound"
+              title="Listen to translation"
+            ></button
+            ><small hidden id="voiceStatus"></small
+            ><button
+              id="copy"
+              data-icon="copy"
+              title="Copy translation"
+            ></button
+            ><button
+              class="end"
+              id="saveBtn"
+              data-icon="save"
+              title="Save translation"
+            ></button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span>Ctrl + Enter</span><button id="go">Translate</button>
+      </footer>
+    </div>
+    <div class="examples">
+      <strong>Try an example</strong><button>Hello, how are you?</button
+      ><button>Where is the nearest station?</button
+      ><button>Thank you so much!</button>
+    </div>
+    <small
+      >Translation and fallback audio use Google Translate. History is stored on
+      this device.</small
+    >
+  </main>
+  <dialog id="picker" aria-labelledby="heading">
+    <div class="row">
+      <h2 id="heading"></h2>
+      <button
+        title="Close"
+        data-icon="clear"
+        onclick="this.closest('dialog').close()"
+      ></button>
+    </div>
+    <input
+      type="search"
+      id="search"
+      aria-label="Search languages"
+      placeholder="Search by language, native name or code"
+    />
+    <div id="choices"></div>
+  </dialog>
+  <dialog id="library">
+    <div class="row">
+      <h2></h2>
+      <button
+        data-icon="clear"
+        title="Close"
+        onclick="library.close()"
+      ></button>
+    </div>
+    <div id="items"></div>
+  </dialog>
+  <div role="status" id="notice"></div>
+  <script src="app.js?v=24"></script>
+</html>
